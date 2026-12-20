@@ -64,6 +64,24 @@ function FeatureList({ items }) {
   );
 }
 
+function Panel({ id, active, children }) {
+  const shown = id === active;
+  return (
+    <div
+      role="tabpanel"
+      id={`panel-${id}`}
+      aria-labelledby={`tab-${id}`}
+      aria-hidden={!shown}
+      inert={shown ? undefined : ""}
+      className={`col-start-1 row-start-1 transition-opacity duration-300 ${
+        shown ? "opacity-100" : "opacity-0 invisible"
+      }`}
+    >
+      {children}
+    </div>
+  );
+}
+
 export default function GetInvolvedTabs() {
   const [active, setActive] = useState("volunteer");
 
@@ -94,9 +112,11 @@ export default function GetInvolvedTabs() {
         </div>
       </div>
 
-      <div role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`}>
-        {active === "volunteer" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {/* All panels share one grid cell, so the area is always as tall as the
+          tallest panel and every card keeps the same height across tabs. */}
+      <div className="grid">
+        <Panel id="volunteer" active={active}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
             <div className={card}>
               <h3 className={cardTitle}>Volunteer Opportunities</h3>
               <p className="text-gray-600 font-raleway mb-6">
@@ -117,10 +137,10 @@ export default function GetInvolvedTabs() {
               <InquiryForm formType="volunteer" fields={VOLUNTEER_FIELDS} submitLabel="Submit Application" />
             </div>
           </div>
-        )}
+        </Panel>
 
-        {active === "donate" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <Panel id="donate" active={active}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
             <div className={card}>
               <h3 className={cardTitle}>Support Our Cause</h3>
               <p className="text-gray-600 font-raleway mb-6">
@@ -155,10 +175,10 @@ export default function GetInvolvedTabs() {
               </div>
             </div>
           </div>
-        )}
+        </Panel>
 
-        {active === "partner" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <Panel id="partner" active={active}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
             <div className={card}>
               <h3 className={cardTitle}>Partnership Opportunities</h3>
               <p className="text-gray-600 font-raleway mb-6">
@@ -179,7 +199,7 @@ export default function GetInvolvedTabs() {
               <InquiryForm formType="partner" fields={PARTNER_FIELDS} submitLabel="Submit Proposal" />
             </div>
           </div>
-        )}
+        </Panel>
       </div>
     </>
   );
