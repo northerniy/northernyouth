@@ -68,7 +68,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <hr className="border-gray-700 mb-8" />
+        <hr className="border-white/25 mb-8" />
 
         <div className="text-center">
           <p className="font-raleway text-sm">

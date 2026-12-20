@@ -30,7 +30,7 @@ export default function HeroCarousel() {
 
   return (
     <div
-      className="relative w-full h-[400px] rounded-lg overflow-hidden shadow-xl mb-16"
+      className="relative w-full h-[calc(100svh-4rem)] min-h-[400px] overflow-hidden"
       aria-roledescription="carousel"
     >
       {SLIDES.map((slide, index) => (
@@ -45,13 +45,13 @@ export default function HeroCarousel() {
             src={slide.image}
             alt={slide.alt}
             fill
-            sizes="(max-width: 1280px) 100vw, 1280px"
+            sizes="100vw"
             className="object-cover"
             priority={index === 0}
           />
         </div>
       ))}
-      <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
+      <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-3">
         {SLIDES.map((slide, index) => (
           <button
             key={slide.image}

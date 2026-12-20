@@ -29,11 +29,11 @@ const PARTNERS = [
 
 export default function HomePage() {
   return (
-    <section className="pt-8 pb-16 bg-gradient-to-b from-brand-purple to-[#e3f2fd]">
+    <>
+    <HeroCarousel />
+    <section className="pt-16 pb-16 bg-gradient-to-b from-brand-purple to-[#e3f2fd]">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex flex-col items-center">
-          <HeroCarousel />
-
           <div className="text-center text-white mb-16">
             <h1 className="text-4xl md:text-5xl font-bold font-montserrat mb-6">
               Forging Our Future
@@ -118,5 +118,6 @@ export default function HomePage() {
         </div>
       </div>
     </section>
+    </>
   );
 }
