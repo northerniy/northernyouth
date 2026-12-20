@@ -69,7 +69,7 @@ export default function EventsPage() {
         <p className="text-center text-gray-600 font-raleway mb-16 max-w-xl mx-auto">
           No upcoming events are scheduled right now. Follow us on social media
           or{" "}
-          <Link href="/contact" className="text-brand-gold hover:text-brand-gold-dark underline">
+          <Link href="/#contact" className="text-brand-gold hover:text-brand-gold-dark underline">
             get in touch
           </Link>{" "}
           to hear about our next activities.

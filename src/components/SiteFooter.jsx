@@ -5,7 +5,7 @@ import { LOGO_ALT, LOGO_URL, NAV_LINKS, SITE_NAME, SOCIAL_LINKS, TAGLINE } from 
 
 const pick = (hrefs) => NAV_LINKS.filter((l) => hrefs.includes(l.href));
 const NAVIGATION = pick(["/", "/about", "/team", "/programs", "/gallery"]);
-const RESOURCES = pick(["/events", "/resources", "/get-involved", "/contact"]);
+const RESOURCES = pick(["/events", "/resources", "/get-involved", "/#contact"]);
 
 function LinkColumn({ title, links }) {
   return (

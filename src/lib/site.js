@@ -21,7 +21,7 @@ export const NAV_LINKS = [
   { href: "/get-involved", label: "Get Involved" },
   { href: "/gallery", label: "Gallery" },
   { href: "/resources", label: "Resources" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export const SOCIAL_LINKS = [

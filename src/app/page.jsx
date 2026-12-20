@@ -1,21 +1,35 @@
 import Image from "next/image";
+import Link from "next/link";
 import HeroCarousel from "@/components/HeroCarousel";
 import ScrollRevealText from "@/components/ScrollRevealText";
+import ContactSection from "@/components/ContactSection";
 import { Icon } from "@/components/ui";
 
 const CHALLENGES = [
-  "Limited access to quality education and vocational training",
-  "High youth unemployment rates",
-  "Environmental challenges including deforestation and drought",
-  "Cross-border tensions affecting community cohesion",
+  { icon: "fa-graduation-cap", text: "Limited access to quality education and vocational training" },
+  { icon: "fa-briefcase", text: "High youth unemployment rates" },
+  { icon: "fa-sun-plant-wilt", text: "Environmental challenges including deforestation and drought" },
+  { icon: "fa-people-arrows", text: "Cross-border tensions affecting community cohesion" },
 ];
 
 const RESPONSES = [
-  "Skills training and mentorship programs at Moyale Vocational Training Centre",
-  "Cross-border peace initiatives through sports and cultural exchange",
-  "Youth-led environmental conservation projects",
-  "Mental health support and community resilience building",
+  { icon: "fa-chalkboard-user", text: "Skills training and mentorship programs at Moyale Vocational Training Centre" },
+  { icon: "fa-futbol", text: "Cross-border peace initiatives through sports and cultural exchange" },
+  { icon: "fa-seedling", text: "Youth-led environmental conservation projects" },
+  { icon: "fa-brain", text: "Mental health support and community resilience building" },
 ];
+
+// One point in the Moyale / Impact card: icon in a soft gold circle + text.
+function IconPoint({ icon, children }) {
+  return (
+    <li className="flex items-start gap-4">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-gold/15">
+        <Icon name={icon} className="text-brand-gold text-lg" />
+      </span>
+      <span className="pt-1.5">{children}</span>
+    </li>
+  );
+}
 
 const PARTNERS = [
   { name: "SND Africa", logo: "https://ucarecdn.com/83a154e2-8713-42fd-8151-2ed499b06428/-/format/auto/" },
@@ -48,50 +62,105 @@ export default function HomePage() {
               Forging Our Future
             </h1>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 text-lg md:text-xl font-raleway leading-relaxed">
-              <ScrollRevealText className="text-left" start={0.9} end={0.45} text={INTRO[0]} />
-              <ScrollRevealText className="text-left md:text-right" start={0.65} end={0.2} text={INTRO[1]} />
+              <ScrollRevealText className="text-left" start={1} end={0.7} text={INTRO[0]} />
+              <ScrollRevealText className="text-left md:text-right" start={0.9} end={0.6} text={INTRO[1]} />
             </div>
           </div>
         </section>
 
         <section className={FULL_SCREEN}>
           <div className="max-w-7xl mx-auto px-4 w-full">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 bg-white rounded-lg p-8 md:p-12 shadow-xl">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 bg-white rounded-lg p-8 md:p-16 shadow-xl">
               <div>
-                <h2 className="text-2xl md:text-3xl font-bold font-montserrat mb-4 text-brand-gold">
+                <h2 className="text-2xl md:text-3xl font-bold font-montserrat mb-6 text-brand-gold flex items-center gap-3">
+                  <Icon name="fa-map-location-dot" />
                   About Moyale
                 </h2>
-                <p className="text-gray-700 font-raleway mb-4 text-lg">
+                <p className="text-gray-700 font-raleway mb-8 text-lg leading-loose">
                   Moyale is a vibrant border town straddling Kenya and Ethiopia,
                   rich in cultural diversity and youthful energy. However, our
                   community faces significant challenges:
                 </p>
-                <ul className="space-y-3 text-gray-700 font-raleway text-lg">
-                  {CHALLENGES.map((text) => (
-                    <li key={text} className="flex items-start">
-                      <Icon name="fa-circle" className="text-brand-gold text-xs mt-2.5 mr-3" />
-                      <span>{text}</span>
-                    </li>
+                <ul className="space-y-5 text-gray-700 font-raleway text-lg leading-loose">
+                  {CHALLENGES.map((item) => (
+                    <IconPoint key={item.text} icon={item.icon}>{item.text}</IconPoint>
                   ))}
                 </ul>
               </div>
 
               <div>
-                <h2 className="text-2xl md:text-3xl font-bold font-montserrat mb-4 text-brand-gold">
+                <h2 className="text-2xl md:text-3xl font-bold font-montserrat mb-6 text-brand-gold flex items-center gap-3">
+                  <Icon name="fa-chart-line" />
                   Our Impact
                 </h2>
-                <p className="text-gray-700 font-raleway mb-4 text-lg">
+                <p className="text-gray-700 font-raleway mb-8 text-lg leading-loose">
                   Northern Youth Initiative (NYI) is addressing these challenges
                   through:
                 </p>
-                <ul className="space-y-3 text-gray-700 font-raleway text-lg">
-                  {RESPONSES.map((text) => (
-                    <li key={text} className="flex items-start">
-                      <Icon name="fa-circle-check" className="text-brand-gold text-lg mt-1 mr-3" />
-                      <span>{text}</span>
-                    </li>
+                <ul className="space-y-5 text-gray-700 font-raleway text-lg leading-loose">
+                  {RESPONSES.map((item) => (
+                    <IconPoint key={item.text} icon={item.icon}>{item.text}</IconPoint>
                   ))}
                 </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className={FULL_SCREEN}>
+          <div className="max-w-7xl mx-auto px-4 w-full">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+              <div className="relative h-[320px] md:h-[480px] rounded-lg overflow-hidden shadow-xl">
+                <Image
+                  src="https://ucarecdn.com/d4ab2354-688b-4e1e-bf24-a831c4bba076/-/format/auto/"
+                  alt="Youth participating in environmental conservation activity in Moyale"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="bg-white rounded-lg p-8 md:p-12 shadow-xl">
+                <h2 className="text-2xl md:text-3xl font-bold font-montserrat mb-6 text-brand-gold flex items-center gap-3">
+                  <Icon name="fa-people-group" />
+                  About Us
+                </h2>
+                <p className="text-gray-700 font-raleway text-lg leading-loose mb-8">
+                  Northern Youth Initiative is a community-based organization
+                  dedicated to transforming lives in Moyale, Kenya. We work at the
+                  grassroots level to empower youth, tackle climate challenges,
+                  advocate for positive change, and promote mental health
+                  awareness.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                  <div className="rounded-lg bg-brand-light p-5">
+                    <h3 className="font-montserrat font-bold text-brand-purple mb-2 flex items-center gap-2">
+                      <Icon name="fa-bullseye" className="text-brand-gold" />
+                      Our Mission
+                    </h3>
+                    <p className="font-raleway text-gray-700 leading-relaxed">
+                      To empower youth in Northern Kenya through sustainable
+                      development, advocacy, and capacity building.
+                    </p>
+                  </div>
+                  <div className="rounded-lg bg-brand-light p-5">
+                    <h3 className="font-montserrat font-bold text-brand-purple mb-2 flex items-center gap-2">
+                      <Icon name="fa-eye" className="text-brand-gold" />
+                      Our Vision
+                    </h3>
+                    <p className="font-raleway text-gray-700 leading-relaxed">
+                      A thriving Northern Kenya where youth are empowered,
+                      resilient, and actively shaping its development.
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand-gold px-7 py-3 font-raleway text-white hover:bg-brand-gold-dark transition-colors"
+                >
+                  Read more
+                  <Icon name="fa-arrow-right" />
+                </Link>
               </div>
             </div>
           </div>
@@ -119,6 +188,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <ContactSection className={FULL_SCREEN} />
       </div>
     </>
   );

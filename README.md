@@ -30,9 +30,9 @@ src/
   app/
     layout.js            fonts, Font Awesome, header + footer, site metadata
     page.jsx             home page
-    about/ team/ programs/ events/ get-involved/ gallery/ resources/ contact/
+    about/ team/ programs/ events/ get-involved/ gallery/ resources/
                          one folder per page (page.jsx)
-  components/            header, footer, donate modal, carousel, forms, UI helpers
+  components/            header, footer, contact section (home #contact), donate modal, carousel, forms, UI helpers
   lib/
     site.js              shared constants: nav links, contact details, socials, M-Pesa
     uploadcare-loader.js next/image loader that resizes images on Uploadcare's CDN

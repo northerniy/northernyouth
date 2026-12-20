@@ -29,7 +29,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${montserrat.variable} ${raleway.variable}`}
+      className={`scroll-smooth ${inter.variable} ${montserrat.variable} ${raleway.variable}`}
     >
       <body className="min-h-screen bg-white font-sans">
         <SiteHeader />
