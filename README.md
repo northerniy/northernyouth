@@ -10,22 +10,28 @@ Tailwind CSS 3 and Font Awesome Free.
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in ZEPTOMAIL_TOKEN to test the forms
-npm run dev                  # http://localhost:3000
+npm run dev        # http://localhost:3000 (pages only; forms need `npm run preview`)
 ```
 
-Other scripts: `npm run build`, `npm start`, `npm run lint`.
+Other scripts:
+
+| Script | What it does |
+|---|---|
+| `npm run build` | Static export of the whole site into `out/` |
+| `npm run preview` | Build, then serve `out/` + the Pages Function locally with Wrangler (http://localhost:8788; downloads Wrangler on first run). Put `RESEND_API_KEY` in `.dev.vars` to test the forms. |
+| `npm run lint` | ESLint |
 
 ## Project layout
 
 ```
+functions/
+  api/contact.js         Cloudflare Pages Function: emails form submissions via Resend
 src/
   app/
     layout.js            fonts, Font Awesome, header + footer, site metadata
     page.jsx             home page
     about/ team/ programs/ events/ get-involved/ gallery/ resources/ contact/
                          one folder per page (page.jsx)
-    api/contact/route.js receives form submissions and emails them via ZeptoMail
   components/            header, footer, donate modal, carousel, forms, UI helpers
   lib/
     site.js              shared constants: nav links, contact details, socials, M-Pesa
@@ -47,25 +53,32 @@ Brand colours and fonts are defined in `tailwind.config.js`
 
 ## Forms and email
 
-The contact, volunteer and partner forms post to `/api/contact`, which sends
-an email to `info@northernyouth.org` through
-[Zoho ZeptoMail](https://www.zoho.com/zeptomail/) (Zoho Mail admin console ->
-Transactional Emails). The visitor's address is set as Reply-To.
+The contact, volunteer and partner forms post to `/api/contact`
+(`functions/api/contact.js`), which emails `info@northernyouth.org` through
+[Resend](https://resend.com) from `noreply@northernyouth.org`, with the
+visitor's address as Reply-To.
 
 Setup:
 
-1. In ZeptoMail, add the domain `northernyouth.org` and add the DKIM and
-   bounce (CNAME) DNS records it shows in Namecheap -> Advanced DNS.
-2. Create a Mail Agent, copy its **Send Mail token**.
-3. Set `ZEPTOMAIL_TOKEN` (see `.env.example`) locally and on the host.
-   If your Zoho account is in the EU or India data centre, also set
-   `ZEPTOMAIL_API_URL` to `https://api.zeptomail.eu/v1.1/email` or
-   `https://api.zeptomail.in/v1.1/email`.
+1. In Resend, add the domain `northernyouth.org` and copy its DNS records
+   (DKIM TXT on `resend._domainkey`, MX + SPF TXT on `send`) into
+   Namecheap -> Advanced DNS. These do not affect the Zoho mail records.
+2. Create an API key with sending access.
+3. Set `RESEND_API_KEY` as a secret in Cloudflare Pages (see `.env.example`).
 
-Without the token the forms show a friendly "temporarily unavailable" message.
+Without the key the forms show a friendly "temporarily unavailable" message.
 
-## Deployment (Cloudflare)
+## Deployment (Cloudflare Pages)
 
-The site is a standard Next.js app with one server route (`/api/contact`),
-so it needs a Next.js-aware Cloudflare adapter rather than a plain static
-upload. Set `ZEPTOMAIL_TOKEN` as a secret in the Cloudflare project.
+The site is exported as static files (`output: "export"`), and Cloudflare
+Pages runs `functions/` automatically.
+
+Git-connected project settings:
+
+- Framework preset: None
+- Build command: `npm run build`
+- Build output directory: `out`
+- Environment variables: `RESEND_API_KEY` (secret), `NODE_VERSION` = `22`
+
+Then add `northernyouth.org` and `www.northernyouth.org` under the project's
+Custom domains.

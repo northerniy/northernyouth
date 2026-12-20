@@ -1,16 +1,14 @@
-import { NextResponse } from "next/server";
-
-// Receives the site's contact / volunteer / partner forms and emails them to
-// NYI through Zoho ZeptoMail's HTTP API (fetch only, so it runs on Cloudflare,
-// Vercel or Node; SMTP is not available on Cloudflare's runtime).
+// Cloudflare Pages Function: POST /api/contact
 //
-// Required environment variables:
-//   ZEPTOMAIL_TOKEN      Send Mail token from ZeptoMail (the part after "Zoho-enczapikey ")
-// Optional:
-//   ZEPTOMAIL_API_URL    defaults to https://api.zeptomail.com/v1.1/email
-//                        (use api.zeptomail.eu / .in if your Zoho account is in that region)
-//   CONTACT_TO_EMAIL     inbox that receives submissions, default info@northernyouth.org
-//   CONTACT_FROM_EMAIL   verified ZeptoMail sender, default noreply@northernyouth.org
+// Receives the site's contact / volunteer / partner forms and emails them to
+// NYI through Resend's HTTP API (https://resend.com/docs/api-reference/emails/send-email).
+//
+// Environment variables (Cloudflare Pages -> Settings -> Variables and Secrets):
+//   RESEND_API_KEY      required, secret
+//   CONTACT_TO_EMAIL    optional, default info@northernyouth.org
+//   CONTACT_FROM_EMAIL  optional, default noreply@northernyouth.org
+//                       (its domain must be verified in Resend)
+// Local dev: put them in .dev.vars and run `npm run preview`.
 
 const FORM_TYPES = {
   contact: {
@@ -39,9 +37,15 @@ const MAX_LEN = 5000;
 const escapeHtml = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-const bad = (error, status = 400) => NextResponse.json({ error }, { status });
+const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
 
-export async function POST(request) {
+const bad = (error, status = 400) => json({ error }, status);
+
+export async function onRequestPost({ request, env }) {
   let body;
   try {
     body = await request.json();
@@ -50,7 +54,7 @@ export async function POST(request) {
   }
 
   // Honeypot filled in: pretend success so bots don't retry.
-  if (body.website) return NextResponse.json({ ok: true });
+  if (body.website) return json({ ok: true });
 
   const config = FORM_TYPES[body.formType];
   if (!config) return bad("Unknown form.");
@@ -64,17 +68,17 @@ export async function POST(request) {
   }
   if (!EMAIL_RE.test(data.email)) return bad("Please enter a valid email address.");
 
-  const token = process.env.ZEPTOMAIL_TOKEN;
-  if (!token) {
-    console.error("ZEPTOMAIL_TOKEN is not set; cannot send form submission.");
+  const apiKey = env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error("RESEND_API_KEY is not set; cannot send form submission.");
     return bad("The form is temporarily unavailable. Please email us directly.", 503);
   }
 
-  const to = process.env.CONTACT_TO_EMAIL || "info@northernyouth.org";
-  const from = process.env.CONTACT_FROM_EMAIL || "noreply@northernyouth.org";
-  const apiUrl = process.env.ZEPTOMAIL_API_URL || "https://api.zeptomail.com/v1.1/email";
-  // Subject must be a single line.
-  const subject = config.subject(data).replace(/[\r\n]+/g, " ").slice(0, 200);
+  const to = env.CONTACT_TO_EMAIL || "info@northernyouth.org";
+  const from = env.CONTACT_FROM_EMAIL || "noreply@northernyouth.org";
+  // Subject and reply-to name must be single-line.
+  const oneLine = (s) => s.replace(/[\r\n]+/g, " ");
+  const subject = oneLine(config.subject(data)).slice(0, 200);
 
   const text = config.fields.map(([key, label]) => `${label}: ${data[key]}`).join("\n\n");
   const html = config.fields
@@ -84,27 +88,31 @@ export async function POST(request) {
     )
     .join("");
 
-  const res = await fetch(apiUrl, {
+  const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
-      Accept: "application/json",
+      Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
-      Authorization: `Zoho-enczapikey ${token}`,
     },
     body: JSON.stringify({
-      from: { address: from, name: "NYI Website" },
-      to: [{ email_address: { address: to, name: "Northern Youth Initiative" } }],
-      reply_to: [{ address: data.email, name: data.name }],
+      from: `NYI Website <${from}>`,
+      to: [to],
+      reply_to: data.email,
       subject,
-      textbody: text,
-      htmlbody: html,
+      text,
+      html,
     }),
   });
 
   if (!res.ok) {
-    console.error("ZeptoMail send failed", res.status, await res.text().catch(() => ""));
+    console.error("Resend send failed", res.status, await res.text().catch(() => ""));
     return bad("We couldn't send your message right now. Please try again or email us directly.", 502);
   }
 
-  return NextResponse.json({ ok: true });
+  return json({ ok: true });
+}
+
+// Anything other than POST.
+export function onRequest() {
+  return bad("Method not allowed.", 405);
 }
