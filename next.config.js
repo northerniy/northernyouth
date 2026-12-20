@@ -1,11 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    esmExternals: 'loose'
-  },
-  webpack: (config) => {
-    config.externals = [...config.externals, { canvas: "canvas" }]; // required to make pdfjs work
-    return config;
+  images: {
+    // All site images are hosted on Uploadcare, which resizes on its CDN.
+    // A custom loader means no server-side image optimization is needed,
+    // so next/image works the same on Cloudflare, Vercel or any Node host.
+    loader: "custom",
+    loaderFile: "./src/lib/uploadcare-loader.js",
   },
 };
 
