@@ -1,5 +1,6 @@
 import Image from "next/image";
 import HeroCarousel from "@/components/HeroCarousel";
+import ScrollRevealText from "@/components/ScrollRevealText";
 import { Icon } from "@/components/ui";
 
 const CHALLENGES = [
@@ -27,97 +28,98 @@ const PARTNERS = [
   { name: "Marsabit County", logo: "https://ucarecdn.com/4bfa9ec0-2a1e-4d64-a391-f9df945bc11a/-/format/auto/" },
 ];
 
+const INTRO = [
+  "The Northern Youth Initiative (NYI) is a dynamic and impactful Community Based Organization (CBO) operating in the challenging yet promising region of Moyale, Kenya, near the border with Ethiopia. NYI is deeply committed to empowering youth, driving positive change, and fostering sustainable development in this often-marginalized area.",
+  "Formerly known as Tubonge Peace Initiative, NYI has a strong track record of promoting peace and dialogue in the region. Notably, the organization played an active role in the Vijana Tubonge Campaign during the 2022 Kenyan General Elections, facilitating Youth to Youth dialogues in Moyale to foster understanding and mitigate conflict. This experience solidified NYI's commitment to youth empowerment and peacebuilding, leading to its evolution and expanded focus as Northern Youth Initiative.",
+];
+
+// Each home section fills at least one screen below the 64px nav bar.
+const FULL_SCREEN = "min-h-[calc(100svh-4rem)] flex items-center py-16";
+
 export default function HomePage() {
   return (
     <>
-    <HeroCarousel />
-    <section className="pt-16 pb-16 bg-gradient-to-b from-brand-purple to-[#e3f2fd]">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex flex-col items-center">
-          <div className="text-center text-white mb-16">
-            <h1 className="text-4xl md:text-5xl font-bold font-montserrat mb-6">
+      <HeroCarousel />
+
+      <div className="bg-gradient-to-b from-brand-purple to-[#e3f2fd]">
+        <section className={FULL_SCREEN}>
+          <div className="max-w-7xl mx-auto px-4 w-full text-white">
+            <h1 className="text-4xl md:text-6xl font-bold font-montserrat mb-12 text-center">
               Forging Our Future
             </h1>
-            <p className="text-lg font-raleway mb-8 max-w-3xl mx-auto">
-              The Northern Youth Initiative (NYI) is a dynamic and impactful
-              Community Based Organization (CBO) operating in the challenging yet
-              promising region of Moyale, Kenya, near the border with Ethiopia.
-              NYI is deeply committed to empowering youth, driving positive
-              change, and fostering sustainable development in this
-              often-marginalized area.
-            </p>
-            <p className="text-lg font-raleway mb-8 max-w-3xl mx-auto">
-              Formerly known as Tubonge Peace Initiative, NYI has a strong track
-              record of promoting peace and dialogue in the region. Notably, the
-              organization played an active role in the Vijana Tubonge Campaign
-              during the 2022 Kenyan General Elections, facilitating Youth to
-              Youth dialogues in Moyale to foster understanding and mitigate
-              conflict. This experience solidified NYI&apos;s commitment to youth
-              empowerment and peacebuilding, leading to its evolution and
-              expanded focus as Northern Youth Initiative.
-            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 text-lg md:text-xl font-raleway leading-relaxed">
+              <ScrollRevealText className="text-left" start={0.9} end={0.45} text={INTRO[0]} />
+              <ScrollRevealText className="text-left md:text-right" start={0.65} end={0.2} text={INTRO[1]} />
+            </div>
           </div>
+        </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white rounded-lg p-8 shadow-xl mb-16">
-            <div>
-              <h2 className="text-2xl font-bold font-montserrat mb-4 text-brand-gold">
-                About Moyale
+        <section className={FULL_SCREEN}>
+          <div className="max-w-7xl mx-auto px-4 w-full">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 bg-white rounded-lg p-8 md:p-12 shadow-xl">
+              <div>
+                <h2 className="text-2xl md:text-3xl font-bold font-montserrat mb-4 text-brand-gold">
+                  About Moyale
+                </h2>
+                <p className="text-gray-700 font-raleway mb-4 text-lg">
+                  Moyale is a vibrant border town straddling Kenya and Ethiopia,
+                  rich in cultural diversity and youthful energy. However, our
+                  community faces significant challenges:
+                </p>
+                <ul className="space-y-3 text-gray-700 font-raleway text-lg">
+                  {CHALLENGES.map((text) => (
+                    <li key={text} className="flex items-start">
+                      <Icon name="fa-circle" className="text-brand-gold text-xs mt-2.5 mr-3" />
+                      <span>{text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h2 className="text-2xl md:text-3xl font-bold font-montserrat mb-4 text-brand-gold">
+                  Our Impact
+                </h2>
+                <p className="text-gray-700 font-raleway mb-4 text-lg">
+                  Northern Youth Initiative (NYI) is addressing these challenges
+                  through:
+                </p>
+                <ul className="space-y-3 text-gray-700 font-raleway text-lg">
+                  {RESPONSES.map((text) => (
+                    <li key={text} className="flex items-start">
+                      <Icon name="fa-circle-check" className="text-brand-gold text-lg mt-1 mr-3" />
+                      <span>{text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className={FULL_SCREEN}>
+          <div className="max-w-7xl mx-auto px-4 w-full">
+            <div className="bg-white rounded-lg p-8 md:p-12 shadow-xl">
+              <h2 className="text-2xl md:text-3xl font-bold font-montserrat mb-12 text-brand-gold text-center">
+                Our Partners
               </h2>
-              <p className="text-gray-700 font-raleway mb-4">
-                Moyale is a vibrant border town straddling Kenya and Ethiopia,
-                rich in cultural diversity and youthful energy. However, our
-                community faces significant challenges:
-              </p>
-              <ul className="space-y-2 text-gray-700 font-raleway">
-                {CHALLENGES.map((text) => (
-                  <li key={text} className="flex items-start">
-                    <Icon name="fa-circle" className="text-brand-gold text-xs mt-2 mr-2" />
-                    <span>{text}</span>
-                  </li>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+                {PARTNERS.map((partner) => (
+                  <div key={partner.name} className="flex items-center justify-center p-4">
+                    <Image
+                      src={partner.logo}
+                      alt={`${partner.name} logo`}
+                      width={200}
+                      height={80}
+                      className="max-h-20 w-auto object-contain"
+                    />
+                  </div>
                 ))}
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-2xl font-bold font-montserrat mb-4 text-brand-gold">
-                Our Impact
-              </h2>
-              <p className="text-gray-700 font-raleway mb-4">
-                Northern Youth Initiative (NYI) is addressing these challenges
-                through:
-              </p>
-              <ul className="space-y-2 text-gray-700 font-raleway">
-                {RESPONSES.map((text) => (
-                  <li key={text} className="flex items-start">
-                    <Icon name="fa-circle-check" className="text-brand-gold text-lg mr-2" />
-                    <span>{text}</span>
-                  </li>
-                ))}
-              </ul>
+              </div>
             </div>
           </div>
-
-          <div className="w-full bg-white rounded-lg p-8 shadow-xl">
-            <h2 className="text-2xl font-bold font-montserrat mb-8 text-brand-gold text-center">
-              Our Partners
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-              {PARTNERS.map((partner) => (
-                <div key={partner.name} className="flex items-center justify-center p-4">
-                  <Image
-                    src={partner.logo}
-                    alt={`${partner.name} logo`}
-                    width={200}
-                    height={64}
-                    className="max-h-16 w-auto object-contain"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
     </>
   );
 }
