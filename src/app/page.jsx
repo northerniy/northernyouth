@@ -109,8 +109,9 @@ export default function HomePage() {
 
         <section className={FULL_SCREEN}>
           <div className="max-w-7xl mx-auto px-4 w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-              <div className="relative h-[320px] md:h-[480px] rounded-lg overflow-hidden shadow-xl">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 lg:items-stretch">
+              {/* On large screens the photo stretches to the card's height. */}
+              <div className="relative h-[320px] md:h-[480px] lg:h-auto lg:min-h-full rounded-lg overflow-hidden shadow-xl">
                 <Image
                   src="https://ucarecdn.com/d4ab2354-688b-4e1e-bf24-a831c4bba076/-/format/auto/"
                   alt="Youth participating in environmental conservation activity in Moyale"
